@@ -1,0 +1,531 @@
+# The build manual: all texts, steps, views and hardware. Edit here, then: uv run build_manual.py
+#
+# A step:
+#   title, text (bullets), tips / warn (coloured notes); **bold** and (1) badges work in texts
+#   new:   parts that are added; `move` is where the part starts in the picture, in mm from its final place
+#          (x right, y back, z up, seen from the front of the deck). dx / dy shift the number badge (pixels).
+#   Parts from earlier steps of the chapter stay in the picture. `show` replaces that list, `hide` leaves some out,
+#   `done_with` removes parts after the step, `ghost` makes parts see-through.
+#   In `new`: `with` lists parts that move along, `as` renames the entry in the grey list, `again` leaves it out of the totals
+#   (the part was counted in an earlier step), `same` shares the number of the entry before it.
+#   focus: frame the picture on these parts; zoom: closer (>1) or wider (<1)
+
+title: Pi 400 Cyberdeck
+subtitle: Build manual - from printed parts to a working deck
+version: "v0.1 - work in progress (case v2, swivel arm v1, screen v1)"
+output: cyberdeck-build-manual.pdf
+design: ../screen-v1/cyberdeck_screen_v1.sc
+solidcraft_cli: "%USERPROFILE%/tools/solidcraft-current/solidcraft-cli.exe"   # or set SOLIDCRAFT_CLI, or have solidcraft-cli on the PATH
+
+insert_size: [4, 4.5]        # length, outer diameter of the M3 heat-set inserts
+elbow_bolt_length: 35        # M3 x 35 (40 fits too)
+ghost_opacity: 0.22
+colors: {black: "#3a424c", yellow: "#f2d605"}
+
+pose_groups:
+  screen: [ScreenFront, ScreenBack, Yoke, YokeCheekLoose, ButtonPlunger1, ButtonPlunger2, ButtonPlunger3, SecondScreenButton1,
+           SecondScreenButton2, SecondScreenButton3, TpuDiscInner, TpuDiscOuter, Panel, Amoled, CoverScrews, PanelScrews, CheekScrews, Nut, Bolt, SA1ThumbWheel]
+  arm: [SwingArm, SA1PivotSleeve]
+
+areas:                       # boxes to frame a picture on: [min], [max]
+  TongueArea: [[-192, -10, 108], [-150, 44, 158]]
+
+views:
+  outside:      {from: [-1, -0.75, 0.6]}      # pod from its outer side, front left
+  inside:       {from: [1, -0.75, 0.55]}      # pod from the case side
+  inside_back:  {from: [1, 0.8, 0.5]}
+  front:        {from: [-0.35, -1, 0.75]}
+  back:         {from: [0.45, 1, 0.45]}
+  below:        {from: [-0.45, -0.7, -1], up: [0, 1, 0]}
+  shell_open:   {from: [0.25, 1, 0.45]}       # looking into the screen shell from behind
+  bay:          {from: [0.75, 1, 0.35]}
+  bay_low:      {from: [0.9, 1, -0.45]}
+  yoke_face:    {from: [1, -0.6, 0.45]}
+  elbow:        {from: [-1, 0.75, 0.5]}
+
+# ------------------------------------------------------------------ printed parts (names as in the design)
+parts:
+  PodShell:       {name: Pod shell, color: black, file: ../swivel-arm-v1/sa1_pod_shell.stl, look: [1, -0.8, 0.6]}
+  PodLid:         {name: Pod lid, color: yellow, file: ../swivel-arm-v1/sa1_pod_lid.stl, look: [1, -0.8, 0.5]}
+  SwingArm:       {name: Swing arm with worm wheel, color: black, file: ../swivel-arm-v1/sa1_swing_arm.stl, look: [1, -0.8, 0.4]}
+  Worm:           {name: Worm, color: black, file: ../swivel-arm-v1/sa1_worm.stl, look: [1, 1, 0.6]}
+  SA1WormShaft:   {name: Worm shaft, color: yellow, file: ../swivel-arm-v1/sa1_worm_shaft.stl, look: [1, -0.6, 0.6]}
+  SA1Knob:        {name: Worm knob, color: yellow, file: ../swivel-arm-v1/sa1_worm_knob.stl, look: [-0.8, -1, 0.5]}
+  SA1ShaftCap:    {name: Shaft cap, color: yellow, file: ../swivel-arm-v1/sa1_shaft_cap.stl, look: [0.8, 1, 0.6]}
+  SA1Axle:        {name: Wheel axle, color: yellow, file: ../swivel-arm-v1/sa1_axle.stl, look: [-0.6, -1, 0.8]}
+  Base:           {name: Case base, color: yellow, file: ../pi400-case-v2/pi400_base_v2.stl, look: [-0.4, -1, 1]}
+  Cover:          {name: Case cover, color: black, file: ../pi400-case-v2/pi400_cover_v2.stl, look: [-0.4, -1, 1]}
+  ScreenFront:    {name: Screen front shell, color: black, file: ../screen-v1/sc1_screen_front.stl, look: [0.4, 1, 0.5]}
+  ScreenBack:     {name: Screen back cover, color: yellow, file: ../screen-v1/sc1_screen_back.stl, look: [-0.4, -1, 0.5]}
+  Yoke:           {name: Yoke, color: black, file: ../screen-v1/sc1_yoke.stl, look: [-1, 0.8, 0.5]}
+  YokeCheekLoose: {name: Loose yoke cheek, color: yellow, file: ../screen-v1/sc1_yoke_cheek.stl, look: [-1, -0.8, 0.4]}
+  ButtonPlunger1: {name: Panel button plunger, color: yellow, file: ../screen-v1/sc1_button_plunger.stl}
+  ButtonPlunger2: {name: Panel button plunger, color: yellow, file: ../screen-v1/sc1_button_plunger.stl}
+  ButtonPlunger3: {name: Panel button plunger, color: yellow, file: ../screen-v1/sc1_button_plunger.stl}
+  SecondScreenButton1: {name: Second screen button plunger, color: yellow, file: ../screen-v1/sc1_second_screen_button.stl}
+  SecondScreenButton2: {name: Second screen button plunger, color: yellow, file: ../screen-v1/sc1_second_screen_button.stl}
+  SecondScreenButton3: {name: Second screen button plunger, color: yellow, file: ../screen-v1/sc1_second_screen_button.stl}
+  SA1PivotSleeve: {name: Pivot sleeve, color: black, file: ../swivel-arm-v1/sa1_pivot_sleeve.stl}
+  TpuDiscInner:   {name: TPU friction pad, color: yellow, material: TPU, file: ../swivel-arm-v1/fj_tpu_disc_x2.stl, look: [-1, -0.8, 0.5], print_note: "2x"}
+  TpuDiscOuter:   {name: TPU friction pad, color: yellow, material: TPU, file: ../swivel-arm-v1/fj_tpu_disc_x2.stl}
+  SA1ThumbWheel:  {name: Elbow thumb wheel, color: yellow, file: ../swivel-arm-v1/sa1_thumb_wheel.stl, look: [-1, -0.8, 0.5]}
+
+# ------------------------------------------------------------------ screws and inserts, placed in the design's holes
+# hole: radius of the hole (insert) or of the counterbore / clearance hole the head sits in; open: side it is entered from
+hardware:
+  PodInserts:    {kind: insert, body: PodShell, hole: 2.05, open: +x, count: 4}
+  LidInserts:    {kind: insert, body: PodLid, hole: 2.05, open: +x, count: 3}
+  ShaftInsertF:  {kind: insert, body: SA1WormShaft, hole: 2.05, open: -y, count: 1, within: {y: [-40, 0]}}
+  ShaftInsertR:  {kind: insert, body: SA1WormShaft, hole: 2.05, open: +y, count: 1, within: {y: [20, 60]}}
+  KnobScrew:     {kind: screw, length: 8, body: SA1Knob, hole: 3.25, open: -y, count: 1}
+  CapScrew:      {kind: screw, length: 8, body: SA1ShaftCap, hole: 3.25, open: +y, count: 1}
+  LidScrews:     {kind: screw, length: 8, body: PodLid, hole: 3.25, open: +x, count: 4}
+  CaseScrews:    {kind: screw, length: 12, body: Base, hole: 3.25, open: +x, count: 3}
+  ShellInserts:  {kind: insert, body: ScreenFront, hole: 2.05, open: +y, count: 7}
+  YokeInserts:   {kind: insert, body: Yoke, hole: 2.05, open: +x, count: 2, within: {z: [146, 148], X: [-154, -150]}}
+  BlockInserts:  {kind: insert, body: Yoke, hole: 2.05, open: -x, count: 2, within: {X: [-176, -170]}}
+  YokeScrews:    {kind: screw, length: 8, body: ScreenFront, hole: 1.7, open: +x, seat: mouth, count: 2, within: {z: [140, 150]}}
+  CoverScrews:   {kind: screw, length: 8, body: ScreenBack, hole: 3.25, open: +y, count: 7, within: {y: [30, 33]}}
+  PanelScrews:   {kind: screw, length: 6, body: ScreenBack, hole: 3.25, open: +y, count: 4, within: {y: [24, 27]}}
+  CheekScrews:   {kind: screw, length: 6, body: YokeCheekLoose, hole: 3.25, open: -x, count: 2}
+
+hardware_notes:
+  M3 heat-set insert: "M3 x 4 x 4.5: 4 mm long, 4.5 mm outside. The holes are 4.1 mm wide."
+  M3 x 6 screw: "Do not use longer screws in the panel."
+  M3 x 8 screw: "Do not use longer screws in the worm knob."
+  M3 x 12 screw: "Hold the pod to the keyboard case."
+
+# ------------------------------------------------------------------ parts to buy
+bought:
+  Pi400:    {name: Raspberry Pi 400, note: "The keyboard computer, with its power supply and SD card."}
+  Panel:    {name: BTT HDMI7 touch screen, note: "7 inch, 11 mm thick with its 4 threaded M3 standoffs."}
+  Amoled:   {name: Waveshare ESP32-S3-Touch-AMOLED-2.16, note: "In its own case, 46 x 46 x 22.5 mm. This is the small second screen."}
+  Bearings: {name: 608 bearing, count: 2, note: "8 x 22 x 7 mm, as used in skateboards."}
+  BearingRight: {name: 608 bearing, hidden: true}
+  BearingLeft: {name: 608 bearing, hidden: true}
+  Cables:   {name: HDMI and USB cable, hidden: true}   # listed one by one below
+  Hdmi:     {name: HDMI cable, note: "Panel to the Pi 400, which has **micro HDMI** ports. Thin and flexible (about 4 mm), plug no longer than 30 mm."}
+  Usb:      {name: USB cable for the panel, note: "Touch and power, panel to a USB-A port of the Pi 400."}
+  CableUsbC: {name: USB-C cable with a 90 degree plug, note: "For the second screen. The plug has to point sideways, there is no room for a straight one."}
+  BumpersCase: {name: Self-adhesive rubber bumper, count: 6, total: 7, note: "6 for the case and 1 for the pod, all the same height. They sit in 20 x 10 mm pockets, 1 mm deep. 3 to 5 mm high ones leave room for the LED glow."}
+  BumperPod: {name: Self-adhesive rubber bumper, hidden: true}
+  Led:      {name: LED filament (optional), note: "Flexible, to fit a groove 3.2 mm wide and 3.5 mm deep around the underside of the case. Its wires go to the Pi 400's GPIO header."}
+  Bolt:     {name: M3 x 35 screw, note: "Elbow bolt. M3 x 40 fits too."}
+  Nut:      {name: M3 nut, note: "Standard hex nut, 5.5 mm across the flats."}
+
+intro:
+  text: "This manual takes you through the whole build, a few parts at a time. Put all printed parts and the hardware on the table first and check them against the lists on the next pages. Read each step to the end before you start it."
+  reading:
+    - "The parts you add in a step are shown in **full colour**. Parts that are already in place are paler."
+    - "Orange numbers like (1) mark the new parts and match the grey list next to the picture. Orange arrows show how a part goes in, dashed lines show which hole a screw or insert belongs to."
+    - "**Left, right, front and back** are always seen by someone sitting at the keyboard. The arm is on the left."
+    - "Screens, Pi 400, bearings, cables and other bought parts are drawn simplified."
+  tools:
+    - "Hex keys: **2.5 mm** for the screw heads (a ball end helps in the screen's cable bay)"
+    - "**Soldering iron** with a tip for M3 heat-set inserts"
+    - "Small flat screwdriver, tweezers, a flat file or knife for cleaning up prints"
+  safety:
+    - "The soldering iron is hot enough to burn you. Let every part cool down before you touch an insert."
+    - "Tighten screws in plastic only until they are snug. More force pulls the inserts out."
+    - "Keep the Pi 400 and both screens unplugged until the last chapter."
+
+printing:
+  - "Print every part flat on the bed, **without supports**. The STL files already lie on the right face."
+  - "Use **3 perimeters (wall loops)** for every part."
+  - "PETG or PLA+ is better than plain PLA for the case cover, because its clips have to bend."
+  - "Print the friction pad in **TPU**, and print it **twice**: `fj_tpu_disc_x2.stl` holds only one pad."
+  - "The pivot sleeve is tiny: use a brim."
+  - "Try the clips first with the small test pieces `pi400_clip_test_base.stl` and `pi400_clip_test_cover.stl`."
+
+insert_howto:
+  title: How to set the heat-set inserts
+  text: "Every M3 thread in this build is a brass insert that you melt into the plastic. All of them are the same: **M3, 4 mm long, 4.5 mm outside**. The holes are 4.1 mm wide, so the insert first sits on top of its hole and sinks in when it gets warm."
+  steps:
+    - "Heat the soldering iron. About 220 °C is a good start for PLA, about 245 °C for PETG."
+    - "Put the insert on its hole with the narrower end down."
+    - "Put the tip into the insert and let the heat do the work. Push only lightly, and keep the iron straight."
+    - "Stop when the insert is **flush** with the surface or a hair below it. It must never stick out, because the parts would not close."
+    - "Pull the iron out straight. Press something flat and cool on the insert for a few seconds, a metal ruler for example."
+    - "Let it cool, then turn a screw in by hand to check that the thread is straight and clean."
+  note: "Practise on a failed print first. You can set all inserts in one go: steps 1.1, 1.2, 1.3, 3.1, 3.2 and 3.3."
+
+cover:
+  id: cover
+  show: [PodShell, PodLid, SwingArm, SA1Knob, Base, Cover, Pi400, ScreenFront, ScreenBack, Yoke, YokeCheekLoose, SA1ThumbWheel, Panel, Amoled,
+         ButtonPlunger1, ButtonPlunger2, ButtonPlunger3, SecondScreenButton1, SecondScreenButton2, SecondScreenButton3]
+  view: {from: [-0.55, -1, 0.45]}
+  pose: {lean: -10, tilt: -5}
+
+# ------------------------------------------------------------------ the build
+chapters:
+  - title: Swivel arm
+    intro: "The worm drive that lifts the screen. Turning the knob moves the arm, and the arm holds its position by itself."
+    steps:
+      - title: Inserts in the pod shell
+        view: inside
+        show: [PodShell]
+        new: [{item: PodInserts, move: [28, 0, 0]}]
+        text:
+          - "Lay the pod shell down with its open side up."
+          - "Set 4 inserts (1) into the holes around the lower half, flush with the surface."
+      - title: Inserts in the pod lid
+        view: inside
+        show: [PodLid]
+        new: [{item: LidInserts, move: [28, 0, 0]}]
+        text:
+          - "Take the lid with its **flat outer face** up. That is the face that will touch the keyboard case."
+          - "Set 3 inserts (1) into the row of plain holes near the bottom."
+        warn: ["The 4 wider, stepped holes stay empty. They are for screws."]
+      - title: Inserts in the worm shaft
+        view: {from: [1, -0.55, 0.5]}
+        show: [SA1WormShaft]
+        new: [{item: ShaftInsertF, move: [0, -16, 0]}, {item: ShaftInsertR, move: [0, 16, 0]}]
+        text:
+          - "Set one insert into each end of the shaft, (1) and (2)."
+          - "Keep them straight. The knob and the cap are screwed on here."
+        tips: ["The two ends differ. The thick end is the front (knob), the thin end is the back (cap)."]
+      - title: Bearings in the wheel
+        view: {from: [1, -0.7, 0.35]}
+        show: [SwingArm]
+        focus: [SwingArm]
+        new: [{item: BearingRight, move: [34, 0, 0]}, {item: BearingLeft, move: [-40, 0, 0]}]
+        text:
+          - "Press one bearing into **each side** of the wheel, (1) and (2), until it touches the bottom of its pocket."
+          - "Press on the outer ring only. If it is tight, put a flat piece of wood on it and use a vice or your body weight."
+          - "Both bearings must turn freely."
+      - title: Worm into the pod
+        view: inside
+        show: [PodShell, PodInserts]
+        new: [{item: Worm, move: [58, 0, 0]}]
+        text:
+          - "Put the worm (1) into the pocket at the bottom of the pod shell."
+          - "The end with the **flat round disc** points to the back, away from the knob side."
+          - "The hex hole must line up with the holes in the front and back wall."
+      - title: Shaft through the worm
+        view: inside
+        show: [PodShell, PodInserts, Worm]
+        new: [{item: SA1WormShaft, move: [0, -88, 0], with: [ShaftInsertF, ShaftInsertR]}]
+        text:
+          - "Push the shaft (1) in from the **front**, thin end first."
+          - "Turn it until its hex slides into the worm, then push it through to the back wall."
+          - "The worm has to turn together with the shaft."
+      - title: Knob
+        view: outside
+        focus: [SA1Knob, SA1WormShaft]
+        zoom: 0.8
+        new: [{item: SA1Knob, move: [0, -28, 0]}, {item: KnobScrew, move: [0, -56, 0], dy: -60}]
+        text:
+          - "Push the knob (1) onto the hex at the front end of the shaft."
+          - "Secure it with one M3 x 8 (2)."
+        warn: ["Use nothing longer than 8 mm, or the screw hits the bottom of the hole. The head stands out about 1 mm."]
+      - title: Shaft cap
+        view: {from: [-1, 0.9, 0.5]}
+        focus: [PodShell]
+        new: [{item: SA1ShaftCap, move: [0, 25, 0]}, {item: CapScrew, move: [0, 48, 0], dy: -60}]
+        text:
+          - "Put the cap (1) into the round recess at the back of the pod."
+          - "Hold the knob and secure the cap with one M3 x 8 (2)."
+          - "Turn the knob. It must turn easily, and the shaft must not slide out."
+        tips: ["Too stiff? Loosen the screw a quarter turn."]
+      - title: Arm into the pod
+        view: inside
+        new: [{item: SwingArm, move: [80, 0, 0], with: [Bearings]}]
+        text:
+          - "Take the arm with its two bearings (1). The thin round tongue is at the top, and the arm points up."
+          - "Slide the wheel sideways into the pod. The arm goes through the slot at the top."
+          - "The wheel must mesh with the worm. If the teeth meet, turn the knob a little while you push."
+        warn: ["Do not force it. The wheel slides all the way in once the teeth line up."]
+      - title: Axle
+        view: inside
+        focus: [PodShell, SA1Axle]
+        new: [{item: SA1Axle, move: [55, 0, 0]}]
+        show: [PodShell, PodInserts, Worm, SA1WormShaft, SA1Knob, KnobScrew, SA1ShaftCap, CapScrew, SwingArm, Bearings]
+        text:
+          - "Push the axle (1) through both bearings, thin ribbed end first."
+          - "Its **flat side points up**."
+          - "Press the ribbed end firmly into the blind hole in the pod shell. The thick shoulder stays outside the wheel."
+      - title: Lid
+        view: inside
+        new: [{item: PodLid, move: [48, 0, 0]}, {item: LidScrews, move: [82, 0, 0]}]
+        focus: [PodShell]
+        text:
+          - "Put the lid (1) on. The D-shaped pocket on its inner side goes over the axle's shoulder, flat side up."
+          - "Screw it down with 4 M3 x 8 (2). Tighten them crosswise, a little at a time."
+        warn: ["If the lid does not close flush, turn the axle until its flat side points up. Do not pull the lid closed with the screws."]
+      - title: "Check: the arm moves"
+        view: outside
+        text:
+          - "Turn the knob. The arm swings slowly forward and back."
+          - "Push against the arm by hand. It must stay where it is, because the worm locks it."
+          - "Turn the arm so that it points straight up. That makes the next chapters easier."
+        tips: ["If it runs rough, turn it back and forth a few times. A little dry PTFE lubricant or plastic-safe grease on the worm helps."]
+
+  - title: Keyboard case
+    intro: "The pod goes onto the left wall of the case, then the Pi 400 goes in."
+    steps:
+      - title: LED filament (optional)
+        view: below
+        show: [Base]
+        new: [{item: Led, move: [0, 0, -45], arrow: true}]
+        text:
+          - "Turn the base upside down."
+          - "Pull the LED's wires up through the small slot at the back edge, into the port opening."
+          - "Press the filament (1) into the groove that runs all around the underside. A few drops of glue hold it."
+        tips: ["No LED? Skip this step. Nothing else depends on it."]
+      - title: Pod onto the case
+        view: {from: [1, -0.8, 0.85]}
+        show: [Base]
+        focus: [PodShell]
+        zoom: 0.85
+        new:
+          - {item: PodLid, move: [-34, 0, 0], again: true, with: [PodShell, SwingArm, LidInserts, SA1Knob], as: Finished swivel arm, at: [-187, 22, 75]}
+          - {item: CaseScrews, move: [30, 0, 0]}
+        text:
+          - "Stand the base and the finished arm (1) next to each other on a flat table. The yellow lid touches the **left wall** of the case, and the knob points to the **front**."
+          - "Put 3 M3 x 12 (2) through the wall from **inside** the case, into the inserts in the lid."
+          - "Turn all 3 in by hand first, then tighten them."
+        warn: ["Do this before the Pi 400 goes in. Its pocket covers these screws."]
+      - title: Rubber bumpers
+        view: below
+        show: [Base, PodShell, PodLid, SA1Knob, Led]
+        new: [{item: BumpersCase, move: [0, 0, -26], arrow: false, at: [0, -49.7, -26], dy: 62}, {item: BumperPod, move: [0, 0, -26], arrow: false, dy: 62}]
+        text:
+          - "Turn everything over and clean the pockets."
+          - "Stick 6 bumpers (1) into the pockets under the case and 1 bumper (2) under the pod."
+        tips: ["Case and pod are level, so all 7 bumpers must have the same height."]
+      - title: Raspberry Pi 400
+        view: front
+        show: [Base, PodShell, PodLid, SwingArm, SA1Knob]
+        focus: [Base, PodShell]
+        new: [{item: Pi400, move: [0, 0, 70]}]
+        text:
+          - "Optional LED: connect its wires to the GPIO header at the back of the Pi 400 first."
+          - "Lower the Pi 400 (1) into the case, with its ports at the back opening."
+          - "Check from behind that all ports can be reached."
+        warn: ["The heads of the 3 pod screws must sit below the wall surface, or the Pi 400 will not fit."]
+      - title: Case cover
+        view: front
+        show: [Base, PodShell, PodLid, SwingArm, SA1Knob, Pi400]
+        focus: [Base, PodShell]
+        new: [{item: Cover, move: [0, 0, 62]}]
+        text:
+          - "Put the cover (1) on from above. The 4 clips slide into the recesses, 2 at the front and 2 at the back."
+          - "Press above each clip until it **clicks**."
+        tips: ["To open the case again, pry the lower end of a clip outwards with a fingernail."]
+
+  - title: Screen
+    intro: "Work with the front shell lying face down on a soft cloth. The pictures show it standing, seen from behind."
+    steps:
+      - title: Inserts in the front shell
+        view: shell_open
+        show: [ScreenFront]
+        new: [{item: ShellInserts, move: [0, 34, 0]}]
+        text:
+          - "Lay the shell face down, open side up."
+          - "Set 7 inserts (1) into the holes in the rim."
+          - "Check each one: it must not stick out, or the back cover will not close."
+      - title: Inserts for mounting the yoke
+        view: yoke_face
+        show: [Yoke]
+        new: [{item: YokeInserts, move: [18, 0, 0]}]
+        text:
+          - "Take the yoke with its large flat face up. This is the face with the **six-sided pocket**."
+          - "Set 2 inserts (1) into the two holes above the pocket."
+      - title: Inserts in the fork block
+        view: {from: [-1, -0.8, 0.45]}
+        show: [Yoke]
+        new: [{item: BlockInserts, move: [-18, 0, 0]}]
+        text:
+          - "Turn the yoke around."
+          - "Set 2 inserts (1) into the thick block at the front."
+      - title: Nut
+        view: yoke_face
+        show: [Yoke, YokeInserts]
+        new: [{item: Nut, move: [20, 0, 0]}]
+        text:
+          - "Push the M3 nut (1) into the six-sided pocket until it is flush."
+          - "If it falls out, hold it with a small piece of tape across the edge. Keep the hole free."
+        tips: ["The screen shell will lock the nut in place in the next step."]
+      - title: Yoke onto the screen shell
+        view: bay_low
+        show: [ScreenFront, ShellInserts]
+        focus: [Yoke]
+        zoom: 0.72
+        new: [{item: Yoke, move: [-34, 0, 0], with: [YokeInserts, BlockInserts, Nut], as: Yoke with nut and inserts}, {item: YokeScrews, move: [30, 0, 0]}]
+        text:
+          - "Hold the yoke (1) against the outside of the shell's end wall. The thick block points to the **front** of the screen."
+          - "Put 2 M3 x 8 (2) through the wall from **inside** the cable bay and tighten them."
+          - "The third hole in the wall stays empty. The elbow bolt ends there."
+      - title: Panel button plungers
+        view: {from: [0.3, 1, 0.75]}
+        focus: [ButtonPlunger1, ButtonPlunger3]
+        zoom: 0.55
+        new:
+          - {item: ButtonPlunger1, move: [0, 0, 22], arrow: true, dy: -55}
+          - {item: ButtonPlunger2, move: [0, 0, 22], arrow: true, same: true, dy: -55}
+          - {item: ButtonPlunger3, move: [0, 0, 22], arrow: true, same: true, dy: -55}
+        text:
+          - "Push the 3 long plungers (1) into the slots in the **bottom** edge, from the inside."
+          - "The wide collar stays inside. The tips stick out a little at the bottom."
+      - title: Second screen button plungers
+        view: {from: [0.3, 1, -0.75]}
+        focus: [SecondScreenButton1, SecondScreenButton3]
+        zoom: 0.5
+        new:
+          - {item: SecondScreenButton1, move: [0, 0, -18], arrow: true, dy: 55}
+          - {item: SecondScreenButton2, move: [0, 0, -18], arrow: true, same: true, dy: 55}
+          - {item: SecondScreenButton3, move: [0, 0, -18], arrow: true, same: true, dy: 55}
+        text:
+          - "Push the 3 square plungers (1) into the holes in the **top** edge, from inside the small pocket."
+          - "The collar sits in the recess under the edge."
+        tips: ["A small piece of tape on the outside keeps them in place until the module is in."]
+      - title: Second screen
+        view: bay
+        focus: [Amoled]
+        zoom: 0.62
+        new: [{item: Amoled, move: [0, 62, 0]}, {item: CableUsbC, move: [0, 0, 0], at: [-123, 30, 172], dx: 70}]
+        text:
+          - "Slide the second screen (1) into the small pocket: **display to the front, buttons up**. Its buttons run in the 3 small slots."
+          - "Plug in the USB-C cable (2) from below, through the opening in the pocket's floor. The cable leaves sideways."
+          - "Remove the tape and press all 3 buttons to check them."
+      - title: Touch panel
+        view: shell_open
+        focus: [ScreenFront]
+        new: [{item: Panel, move: [0, 85, 0]}]
+        text:
+          - "Remove the protective film from the panel."
+          - "Lay the panel (1) into the shell: **glass to the front, ports toward the cable bay**, its 3 buttons at the bottom."
+          - "The flat cables at its top edge fit into the 2 shallow slots. Do not pinch them."
+          - "Press the 3 plungers to check that the buttons click."
+        tips: ["The panel sits upside down on purpose, so the ports face the arm. You turn the picture around later."]
+      - title: Panel cables
+        view: bay
+        focus: [Amoled, Yoke]
+        zoom: 0.72
+        hide: [CableUsbC]
+        new: [{item: Cables, move: [0, 0, 0], at: [-101, 30, 169], dx: 90}]
+        text:
+          - "Plug the HDMI and the USB cable (1) into the panel, through the opening between panel and bay."
+          - "Bend them down in a wide curve. Do not kink them."
+          - "Lay **all 3 cables** into the notch at the bottom of the bay, next to the yoke."
+        warn: ["Check that no cable lies on the rim or on a screw post. The back cover would crush it."]
+      - title: Back cover
+        view: back
+        focus: [ScreenFront]
+        new: [{item: ScreenBack, move: [0, 75, 0]}]
+        text:
+          - "Put the back cover (1) on. Its 4 round posts point to the panel's 4 standoffs."
+          - "Hold the cables in their notch while you close it."
+          - "The cover must lie flat all around before you use any screw."
+      - title: Screws for the panel
+        view: back
+        focus: [ScreenBack]
+        show: [ScreenFront, ScreenBack, Yoke, Cables]
+        new: [{item: PanelScrews, move: [0, 50, 0]}]
+        text:
+          - "Put 4 M3 x 6 (1) into the 4 **deep** holes. They reach the panel's standoffs."
+          - "Turn them in until they just grip. Do not tighten them yet."
+        warn: ["Use M3 x 6 only. Longer screws can damage the panel, unless its threads are at least 5 mm deep."]
+      - title: Screws for the back cover
+        view: back
+        focus: [ScreenBack]
+        show: [ScreenFront, ScreenBack, Yoke, PanelScrews, Cables]
+        new: [{item: CoverScrews, move: [0, 50, 0]}]
+        text:
+          - "Close the cover with 7 M3 x 8 (1) in the shallow holes around the edge. Tighten them evenly."
+          - "Now tighten the 4 panel screws from the last step, only until they are snug."
+          - "Press all 6 buttons once more."
+
+  - title: Joining screen and arm
+    intro: "The friction elbow: two TPU pads clamp the arm's tongue between the cheeks of the yoke."
+    steps:
+      - title: Pivot sleeve
+        view: elbow
+        show: [SwingArm, PodShell, PodLid]
+        focus: [TongueArea]
+        new: [{item: SA1PivotSleeve, move: [-26, 0, 0]}]
+        text:
+          - "Turn the knob until the arm points **straight up**."
+          - "Push the small sleeve (1) into the hole in the middle of the arm's tongue."
+      - title: Friction pads
+        view: elbow
+        show: [SwingArm, PodShell, PodLid, SA1PivotSleeve]
+        focus: [TongueArea]
+        new: [{item: TpuDiscOuter, move: [-26, 0, 0], dy: -20}, {item: TpuDiscInner, move: [30, 0, 0]}]
+        text:
+          - "Put one TPU pad on each side of the tongue, (1) and (2)."
+          - "The 3 small pins of each pad go into the 3 small holes in the tongue."
+        warn: ["Keep the pads and cheeks free of grease. The elbow holds the screen by friction."]
+      - title: Bolt into the thumb wheel
+        view: {from: [-1, -0.8, 0.5]}
+        show: [SA1ThumbWheel]
+        new: [{item: SA1ThumbWheel, move: [0, 0, 0], dx: 150, dy: 110}, {item: Bolt, move: [-48, 0, 0]}]
+        text:
+          - "Push the M3 x 35 (2) through the thumb wheel (1), from the side with the wider hole."
+          - "Press the head all the way into its pocket. It must sit tight, so that the bolt turns together with the wheel."
+        tips: ["If the head slips, fix it with a drop of superglue."]
+      - title: Screen onto the arm
+        view: {from: [-1, 0.6, 0.35]}
+        show: [SwingArm, PodShell, PodLid, SA1PivotSleeve, TpuDiscOuter, TpuDiscInner, SA1Knob]
+        focus: [TongueArea]
+        zoom: 0.62
+        new:
+          - {item: Yoke, move: [62, 0, 0], again: true, with: [ScreenFront, ScreenBack, BlockInserts], as: Finished screen}
+        text:
+          - "Ask someone to hold the finished screen for this step and the next two."
+          - "Move the screen, with its yoke (1), from the right against the tongue. The pad rests flat on the yoke's cheek, and the thick block is in front of the tongue."
+          - "The hole in the yoke lines up with the pivot sleeve."
+      - title: Loose cheek
+        view: {from: [-1, -0.75, 0.45]}
+        show: [SwingArm, PodShell, PodLid, SA1PivotSleeve, TpuDiscOuter, TpuDiscInner, Yoke, BlockInserts, ScreenFront, ScreenBack, SA1Knob]
+        focus: [TongueArea]
+        zoom: 0.85
+        new: [{item: YokeCheekLoose, move: [-26, 0, 0], dy: 130, arrow: false}, {item: CheekScrews, move: [-50, 0, 0]}]
+        text:
+          - "Close the yoke with the loose cheek (1). The stepped holes face outwards."
+          - "Fasten it to the thick block with 2 M3 x 6 (2)."
+      - title: Elbow bolt
+        view: {from: [-1, -0.75, 0.45]}
+        show: [SwingArm, PodShell, PodLid, SA1PivotSleeve, TpuDiscOuter, TpuDiscInner, Yoke, ScreenFront, ScreenBack, YokeCheekLoose, CheekScrews, SA1Knob]
+        focus: [TongueArea]
+        zoom: 0.62
+        new: [{item: SA1ThumbWheel, move: [-55, 0, 0], again: true, with: [Bolt], as: Thumb wheel with bolt}]
+        text:
+          - "Push the thumb wheel's bolt (1) through cheek, sleeve and yoke until it reaches the nut."
+          - "Turn the wheel clockwise. Tighten it until the screen stays at any angle, but can still be tilted by hand."
+        tips: ["If the bolt does not find the nut, move the screen a little until all holes line up."]
+      - title: Cables to the Pi 400
+        view: {from: [-0.35, 1, 0.5]}
+        show: [Base, Cover, Pi400, PodShell, PodLid, SwingArm, SA1Knob, SA1ShaftCap, ScreenFront, ScreenBack, Yoke, YokeCheekLoose, SA1ThumbWheel, Cables]
+        text:
+          - "Run the 3 cables from the screen down along the arm to the back of the case."
+          - "Leave a loop of about **45 mm** extra cable at the elbow and about **70 mm** at the pod. The cables must not pull in any position."
+          - "Plug HDMI into one of the Pi 400's 2 **micro HDMI** ports, and the panel's and the second screen's USB cables into USB ports."
+          - "Tie the cables loosely to the arm, just above the pod."
+        warn: ["Move the arm and the screen slowly through all positions and watch the cables before you switch anything on."]
+
+finish:
+  title: First start and use
+  pictures:
+    - {id: pose-open, caption: "Open", view: {from: [-0.45, -1, 0.45]}, pose: {lean: -10, tilt: -5}, size: [1000, 760]}
+    - {id: pose-flat, caption: "Folded flat", view: {from: [-0.45, -1, 0.6]}, pose: {lean: 90, tilt: -180}, size: [1000, 760]}
+  sections:
+    - title: Switch it on
+      items:
+        - "Check once more that no cable is pinched."
+        - "Plug in the Pi 400's power supply last, then switch the Pi 400 on. No picture? Try the other micro HDMI port."
+        - "The picture is upside down at first, because the panel is mounted turned around. In the desktop, open the **screen configuration** and set the panel's orientation to **inverted** (180 degrees)."
+        - "Check that touch follows the picture. If it does not, assign or rotate the touch screen in the same tool."
+        - "The second screen is a computer of its own (ESP32-S3). It shows whatever firmware you put on it."
+    - title: Using the deck
+      items:
+        - "**Lift and lower:** turn the knob at the front of the pod. Never push the arm by hand, because the worm drive locks it."
+        - "**Tilt the screen:** hold the screen and tilt it at the elbow. If it sinks, tighten the thumb wheel a little."
+        - "**Fold flat:** with the arm upright, tilt the screen back until it faces the ceiling. Then bring the arm forward with the knob and keep the screen facing up while it comes down, until it lies above the keyboard."
+    - title: If something is wrong
+      items:
+        - "**The knob is hard to turn:** loosen the cap screw at the back of the pod a quarter turn (step 1.8), then the 4 lid screws a little (step 1.11)."
+        - "**The screen sinks:** tighten the thumb wheel. Check that the pads are free of grease (step 4.2)."
+        - "**The back cover does not close:** look for an insert that sticks out (step 3.1) or a cable on the rim (step 3.10)."
+        - "**A button does not react:** loosen the 4 panel screws, move the panel a little and tighten them again (step 3.13)."
+        - "**A clip is loose or too stiff:** see the clip settings in `pi400-case-v2/README.md`."

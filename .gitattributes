@@ -1,0 +1,7 @@
+# Design and print files: never change their line endings
+*.sc binary
+*.stl binary
+*.3mf binary
+*.pdf binary
+*.png binary
+*.step -text
