@@ -26,8 +26,8 @@ The STLs are already laid on these faces. The thumb wheel and pivot sleeve are t
 - 4 x M3 x 6 socket cap: panel to the back cover's posts, into the panel's 4 threaded standoffs. The panel measures 11 mm from its front glass to the ends of its standoffs (`panelT`), so the posts are 5.9 mm long and end exactly on the standoffs; the counterbore leaves 3 mm under the head, so an M3 x 6 goes 3 mm into the thread (an M3 x 8 only if the thread is at least 5 mm deep).
 - 1 x M3 x 35 or M3 x 40 socket cap + 1 x M3 nut: elbow bolt. The nut sits in a pocket in the yoke's mounting face; a clearance hole in the bay wall behind it lets a longer bolt poke into the bay.
 - 2 TPU discs: `../swivel-arm-v1/fj_tpu_disc_x2.stl`. They are in the model as `TpuDiscInner` and `TpuDiscOuter` (Ø36 x 2 with 3 Ø3 x 1.5 pins in the tongue's key holes), between the tongue and each cheek with 0.4 mm play.
-- Waveshare ESP32-S3-Touch-AMOLED-2.16 in its own white case (46 x 46 x 22.5) and a USB-C cable with a 90° plug that points sideways, so the plug stays out of the HDMI cable's bend.
-- HDMI and USB cables with ordinary straight plugs: the bay is sized for a 30 mm plug plus a bend of about 20 mm radius in a 4 mm cable (the thin HDMI cable measured 3.81 mm, the USB 3.7 mm).
+- Waveshare ESP32-S3-Touch-AMOLED-2.16 in its own white case (46 x 46 x 22.5) and a USB-A to USB-C cable with an ordinary straight USB-C plug. The plug goes in from below and points down into the bay, and the HDMI plug passes behind it, nearer to the back cover. Plug this cable in before the HDMI cable, because both plugs sit in the same corner.
+- HDMI cable and the panel's own USB-C cable (it comes with the panel), both with ordinary straight plugs: the bay is sized for a 30 mm plug plus a bend of about 20 mm radius in a 4 mm cable (the thin HDMI cable measured 3.81 mm, the USB 3.7 mm).
 
 ## Style
 
@@ -50,7 +50,7 @@ The deck follows one design language, written down in `../README.md`: 45° clipp
 
 1. Heat-set the inserts: 7 in the front shell's back face, 2 in the yoke cheek's mounting face, 2 in the fork block.
 2. Put the M3 nut into the pocket in the yoke's mounting face. Hold the yoke against the bay's end wall and screw it on with 2 M3 x 8 from inside the bay.
-3. Put the 3 panel plungers into their slots from inside, and the 3 second-screen plungers into their holes in the top edge from inside the pocket. Push the second screen into its pocket from the back (display forward, buttons up) and plug its USB-C cable in through the floor opening. Lay the panel in (ports to the left), plug the cables in through the port opening, bend them down in the bay and lay them into the floor notch.
+3. Put the 3 panel plungers into their slots from inside, and the 3 second-screen plungers into their holes in the top edge from inside the pocket. Push the second screen into its pocket from the back (display forward, buttons up) and plug its USB-C cable in through the floor opening, before the HDMI cable goes in. Lay the panel in (ports to the left), plug its cables in through the port opening, bend them down in the bay and lay them into the floor notch.
 4. Screw the panel to the back cover's posts, then the back cover to the front shell with 7 M3 x 8.
 5. Elbow: sleeve into the tongue's bore, a TPU disc on each side, tongue between the cheeks, loose cheek on with 2 M3 x 6. Push the elbow bolt (head pressed into the thumb wheel) through into the nut and tighten until the screen holds.
 
@@ -61,7 +61,7 @@ The deck follows one design language, written down in `../README.md`: 45° clipp
 - **Dummy cables in the bay:** a 30 x 11 x 21 mm HDMI plug and a 25 x 8 x 12 mm USB plug in the port opening, each with a 4 mm cable bending down at 20 mm radius and leaving through the notch: no contact with the shell, the bosses or each other.
 - **Fewer cover screws:** 9 cover screws became 7: a bay boss 6 mm from the panel's lower-left screw (their counterbores overlapped) and the screw next to the second screen (21.5 mm from its neighbour) are gone. Their inserts and counterbores are filled again (back cover +275 mm³, two holes of about 137). The panel's lower-left insert had relied on the removed boss for its wall; its new boss gives it a full 1.2 mm wall all round (119.9 of 119.9 mm³ checked with a probe ring).
 - **Poses** (arm lean / screen tilt in degrees, negative is back), screen and yoke against the arm, pod and case: clear at 0/0, -10/-5 (open), -30/0, 0/-90, 0/-180, 45/-90, 90/-150 and 90/-180 (tablet: screen face up at z 39-91, y -74.3 to 51.7; the -74.3 is the yoke's block, as before). Tilting forward, +15 is clear; the tongue meets the fork block at about +20 to +25: that is the stop.
-- **Second screen:** pocket -39,258 mm³ against -39,258; window -1,746 against -1,746; its chamfer -29 against -29; USB-C opening -252 against -252; button holes and recesses -513 against -513; top insert -79; back cover pocket -8,913 against -8,913; the bay ending under the pocket +44,187 against +44,188. Each plunger 152.8 mm³ as computed. A dummy module (46 x 46 x 22.5, R5.8) with a 90° USB-C plug, and the dummy HDMI and USB plugs and cables, touch neither the shell, the back cover, the plungers nor each other; all poses above stay clear with the plungers in.
+- **Second screen:** pocket -39,258 mm³ against -39,258; window -1,746 against -1,746; its chamfer -29 against -29; USB-C opening -252 against -252; button holes and recesses -513 against -513; top insert -79; back cover pocket -8,913 against -8,913; the bay ending under the pocket +44,187 against +44,188. Each plunger 152.8 mm³ as computed. A dummy module (46 x 46 x 22.5, R5.8) with a 90° USB-C plug, and the dummy HDMI and USB plugs and cables, touch neither the shell, the back cover, the plungers nor each other; all poses above stay clear with the plungers in. That check used a dummy plug that points sideways. The finished deck uses a straight plug instead, which was not checked in the model but fits.
 - **Case and pod level:** the case is inserted again from a fresh `ref/case_v2.step` with its bottom at z 2, level with the pod (it was 3 mm higher); the pod's bumper pocket is cut here too. Pod and case don't touch, and all poses above stay clear. In tablet pose the screen's back is now 15.7 mm above the cover.
 - **Not checked:** the real module and its buttons' travel, the TPU discs (not modelled), the real plugs, the cables outside the screen and their loops, and the screen's weight against the friction joint.
 
@@ -81,7 +81,7 @@ The deck follows one design language, written down in `../README.md`: 45° clipp
 | `sc1_open_front.png` | Open pose (arm 10° back, screen 5° further back) from the front left |
 | `sc1_open_back.png` | Open pose from behind: back cover over panel and bay, yoke, loose cheek, pod |
 | `sc1_tablet.png` | Tablet pose: arm folded forward, screen face up over the keyboard |
-| `sc1_cable_bay.png` | The bay from behind with the back cover hidden: dummy second screen, plugs and cables in |
+| `sc1_cable_bay.png` | The bay from behind with the back cover hidden: dummy second screen, plugs and cables in (the dummy USB-C plug of the second screen still points sideways, the real one is straight) |
 | `sc1_level_bottom.png` | Underside at the pod: case and pod bottoms level, the pod's bumper pocket next to the case's |
 | `sc1_second_screen.png` | The screen's left end in the open pose: second screen window next to the main one |
 

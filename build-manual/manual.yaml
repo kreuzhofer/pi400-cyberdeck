@@ -1,7 +1,7 @@
 # The build manual: all texts, steps, views and hardware. Edit here, then: uv run build_manual.py
 #
 # A step:
-#   title, text (bullets), tips / warn (coloured notes); **bold** and (1) badges work in texts
+#   title, text (bullets), tips / warn (coloured notes); **bold**, [links](https://...) and (1) badges work in texts
 #   new:   parts that are added; `move` is where the part starts in the picture, in mm from its final place
 #          (x right, y back, z up, seen from the front of the deck). dx / dy shift the number badge (pixels).
 #   Parts from earlier steps of the chapter stay in the picture. `show` replaces that list, `hide` leaves some out,
@@ -14,6 +14,7 @@ title: Pi 400 Cyberdeck
 subtitle: Build manual - from printed parts to a working deck
 version: "v0.1 - work in progress (case v2, swivel arm v1, screen v1)"
 output: cyberdeck-build-manual.pdf
+buy_url: https://github.com/kreuzhofer/pi400-cyberdeck#parts-to-buy   # "Where to buy" links; shop links stay in the README, not in the PDF
 design: ../screen-v1/cyberdeck_screen_v1.sc
 solidcraft_cli: "%USERPROFILE%/tools/solidcraft-current/solidcraft-cli.exe"   # or set SOLIDCRAFT_CLI, or have solidcraft-cli on the PATH
 
@@ -97,16 +98,16 @@ hardware_notes:
 
 # ------------------------------------------------------------------ parts to buy
 bought:
-  Pi400:    {name: Raspberry Pi 400, note: "The keyboard computer, with its power supply and SD card."}
-  Panel:    {name: BTT HDMI7 touch screen, note: "7 inch, 11 mm thick with its 4 threaded M3 standoffs."}
+  Pi400:    {name: Raspberry Pi 400, note: "The keyboard computer, with its power supply."}
+  SdCard:   {name: microSD card, note: "64 GB, for the Pi 400's operating system."}
+  Panel:    {name: BTT HDMI7 touch screen, note: "7 inch, 11 mm thick with its 4 threaded M3 standoffs. Its USB-C cable for touch and power comes with it."}
   Amoled:   {name: Waveshare ESP32-S3-Touch-AMOLED-2.16, note: "In its own case, 46 x 46 x 22.5 mm. This is the small second screen."}
   Bearings: {name: 608 bearing, count: 2, note: "8 x 22 x 7 mm, as used in skateboards."}
   BearingRight: {name: 608 bearing, hidden: true}
   BearingLeft: {name: 608 bearing, hidden: true}
   Cables:   {name: HDMI and USB cable, hidden: true}   # listed one by one below
-  Hdmi:     {name: HDMI cable, note: "Panel to the Pi 400, which has **micro HDMI** ports. Thin and flexible (about 4 mm), plug no longer than 30 mm."}
-  Usb:      {name: USB cable for the panel, note: "Touch and power, panel to a USB-A port of the Pi 400."}
-  CableUsbC: {name: USB-C cable with a 90 degree plug, note: "For the second screen. The plug has to point sideways, there is no room for a straight one."}
+  Hdmi:     {name: HDMI to micro HDMI cable, note: "Panel to the Pi 400, which has **micro HDMI** ports. Thin and flexible (about 4 mm), plug no longer than 30 mm."}
+  CableUsbC: {name: USB-A to USB-C cable with a straight plug, note: "For the second screen. The USB-C plug goes into the second screen, the USB-A plug into the Pi 400."}
   BumpersCase: {name: Self-adhesive rubber bumper, count: 6, total: 7, note: "6 for the case and 1 for the pod, all the same height. They sit in 20 x 10 mm pockets, 1 mm deep. 3 to 5 mm high ones leave room for the LED glow."}
   BumperPod: {name: Self-adhesive rubber bumper, hidden: true}
   Led:      {name: LED filament (optional), note: "Flexible, to fit a groove 3.2 mm wide and 3.5 mm deep around the underside of the case. Its wires go to the Pi 400's GPIO header."}
@@ -123,6 +124,7 @@ intro:
   tools:
     - "Hex keys: **2.5 mm** for the screw heads (a ball end helps in the screen's cable bay)"
     - "**Soldering iron** with a tip for M3 heat-set inserts"
+    - "Optional: a press that keeps the soldering iron straight, see [How to set the heat-set inserts](#inserts)"
     - "Small flat screwdriver, tweezers, a flat file or knife for cleaning up prints"
   safety:
     - "The soldering iron is hot enough to burn you. Let every part cool down before you touch an insert."
@@ -147,7 +149,9 @@ insert_howto:
     - "Stop when the insert is **flush** with the surface or a hair below it. It must never stick out, because the parts would not close."
     - "Pull the iron out straight. Press something flat and cool on the insert for a few seconds, a metal ruler for example."
     - "Let it cool, then turn a screw in by hand to check that the thread is straight and clean."
-  note: "Practise on a failed print first. You can set all inserts in one go: steps 1.1, 1.2, 1.3, 3.1, 3.2 and 3.3."
+  notes:
+    - "Practise on a failed print first. You can set all inserts in one go: steps 1.1, 1.2, 1.3, 3.1, 3.2 and 3.3."
+    - "Optional: a press makes it easier to set the inserts straight. The Dremel 220 WorkStation can hold the soldering iron with this [printable adapter](https://www.printables.com/model/405918-heat-set-insert-press-hakko-fx888-dremel-workstati)."
 
 cover:
   id: cover
@@ -383,11 +387,12 @@ chapters:
         view: bay
         focus: [Amoled]
         zoom: 0.62
-        new: [{item: Amoled, move: [0, 62, 0]}, {item: CableUsbC, move: [0, 0, 0], at: [-123, 30, 172], dx: 70}]
+        new: [{item: Amoled, move: [0, 62, 0]}, {item: CableUsbC, move: [0, 0, 0], at: [-123, 18, 174], dx: -95}]
         text:
           - "Slide the second screen (1) into the small pocket: **display to the front, buttons up**. Its buttons run in the 3 small slots."
-          - "Plug in the USB-C cable (2) from below, through the opening in the pocket's floor. The cable leaves sideways."
+          - "Plug in the USB-C cable (2) from below, through the opening in the pocket's floor. The cable runs straight down to the notch in the bay."
           - "Remove the tape and press all 3 buttons to check them."
+        tips: ["Plug this cable in before the HDMI cable. Both plugs sit in the same corner, and the HDMI plug would be in the way."]
       - title: Touch panel
         view: shell_open
         focus: [ScreenFront]
@@ -403,10 +408,10 @@ chapters:
         focus: [Amoled, Yoke]
         zoom: 0.72
         hide: [CableUsbC]
-        new: [{item: Cables, move: [0, 0, 0], at: [-101, 30, 169], dx: 90}]
+        new: [{item: Cables, move: [0, 0, 0], at: [-99, 27.5, 169.5]}]
         text:
           - "Plug the HDMI and the USB cable (1) into the panel, through the opening between panel and bay."
-          - "Bend them down in a wide curve. Do not kink them."
+          - "Bend them down in a wide curve, behind the second screen's plug. Do not kink them."
           - "Lay **all 3 cables** into the notch at the bottom of the bay, next to the yoke."
         warn: ["Check that no cable lies on the rim or on a screw post. The back cover would crush it."]
       - title: Back cover

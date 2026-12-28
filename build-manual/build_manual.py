@@ -303,18 +303,19 @@ def led():
 
 
 def cables():
-    ex = [(-137, 31.5, 116), (-137, 33, 100)]
-    hd = [(-86, 21, 169.5), (-110, 21, 169.5), (-127, 22, 160), (-133, 27, 140), (-134, 31, 122), (-134, 31.5, 100)]
-    us = [(-86, 20, 148.5), (-108, 20, 148.5), (-120, 22, 142), (-126, 28, 128), (-127, 31, 118), (-127, 31.5, 100)]
-    es = [(-123, 18.3, 184), (-132, 18.3, 178.5), (-143, 20, 172), (-145, 26, 150), (-141, 31, 124), (-141, 31.5, 100)]
-    return [(box(-116, -86, 15.5, 26.5, 159, 180), DARK), (tube(hd, 1.9), DARK),
-            (box(-111, -86, 16, 24, 142.5, 154.5), "#7b8794"), (tube(us, 1.85), "#7b8794"),
-            (box(-133, -113, 15, 21.6, 175, 186), "#dfe4e8"), (tube(es, 1.6), "#c9d0d6")]
+    """All three cables in the bay (inside y 11.7 to 28.2), out through the notch (x -140 to -116, y 22.2 to 28.2)."""
+    hd = [(-112, 22, 169.5), (-116.5, 23.6, 169.3), (-123, 25.4, 167), (-130, 25.9, 158), (-134, 25.6, 142), (-135, 25.2, 122), (-135, 25.2, 100)]
+    us = [(-107, 22.5, 148.5), (-113, 23.3, 148), (-121, 25, 142.5), (-126, 25.4, 132), (-127.5, 25.2, 119), (-127.5, 25.2, 100)]
+    return [(box(-112, -86, 16.5, 27.5, 159, 180), DARK), (tube(hd, 1.9), DARK),
+            (box(-107, -86, 18.5, 26.5, 142.5, 154.5), "#7b8794"), (tube(us, 1.85), "#7b8794"), *usbc()]
 
 
 def usbc():
-    c = cables()
-    return c[4:]
+    """Second screen's cable: a straight plug, pointing down; the HDMI and the panel's USB cable pass behind it."""
+    x, y = -123.25, 18.4  # middle of the module's lower edge
+    es = [(x, y, 164), (x, y, 152), (-122.8, 18.8, 140), (-120.7, 22, 129), (-119.6, 25, 119), (-119.6, 25.2, 100)]
+    return [(box(x - 4.2, x + 4.2, y - 1.2, y + 1.2, 186.2, 192), STEEL), (box(x - 6, x + 6, y - 3.2, y + 3.2, 166, 186.2), "#dfe4e8"),
+            (place(lathe([(.01, 0), (2.1, 0), (2.7, 3.5), (.01, 3.5)], 24), (x, y, 162.6), (0, 0, 1)), "#dfe4e8"), (tube(es, 1.6), "#c9d0d6")]
 
 
 def nut_part():
@@ -528,7 +529,18 @@ def rich(t):
     t = E(t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = re.sub(r"`(.+?)`", r"<code>\1</code>", t)
+    t = re.sub(r"\[(.+?)\]\((.+?)\)", r'<a href="\2">\1</a>', t)
     return re.sub(r"\((\d)\)", r'<span class="dot">\1</span>', t)
+
+
+def buy_link():
+    return f'<a class="buy" href="{E(CFG["buy_url"])}">Where to buy</a>'
+
+
+def buy_line(t):
+    """One line that also shows the address, for people who print the manual."""
+    url = E(CFG["buy_url"])
+    return f'<p class="buyline">{E(t)} <a href="{url}">{url.split("//")[-1]}</a></p>'
 
 
 def label(n):
@@ -602,7 +614,7 @@ def make_html(steps):
                   for i, c in enumerate(CFG["chapters"], 1))
     intro = CFG["intro"]
     page(f'<h1>Before you start</h1><p>{rich(intro["text"])}</p><h3>Contents</h3><ul class="toc">{toc}</ul>'
-         f'<h3>How to read the pictures</h3><ul>{rows(intro["reading"])}</ul><h3>Tools</h3><ul>{rows(intro["tools"])}</ul>'
+         f'<h3>How to read the pictures</h3><ul>{rows(intro["reading"])}</ul><h3>Tools {buy_link()}</h3><ul>{rows(intro["tools"])}</ul>'
          f'<h3>Safety</h3><ul>{rows(intro["safety"])}</ul>')
 
     # hardware
@@ -623,16 +635,16 @@ def make_html(steps):
         b = CFG["bought"][n]
         st = next(s["id"] for s in steps if any(x["item"] == n for x in s.get("new", [])))
         hw.append(("bolt" if n == "Bolt" else "nut", b.get("count", 1), b["name"], b.get("note", ""), f"1 in step {st}"))
-    tr = "".join(f'<tr><td><img src="img/hw-{i}.png"></td><td class="q">{q}x</td><td><b>{E(n)}</b><br>{rich(t)}</td><td>{E(w)}</td></tr>'
+    tr = "".join(f'<tr><td><img src="img/hw-{i}.png"></td><td class="q">{q}x</td><td><b>{E(n)}</b><br>{rich(t)}</td><td>{E(w)}</td><td>{buy_link()}</td></tr>'
                  for i, q, n, t, w in hw)
     nscrews = sum(v for k, v in used.items() if re.match(r"M3 x \d", k)) + 1
     page(f'<h1>Screws, inserts and nut</h1><p>In total <b>{nscrews} screws</b>, <b>{used["M3 heat-set insert"]} heat-set inserts</b> and '
          f'<b>1 nut</b>. All screws are M3 socket cap screws (2.5 mm hex key).</p><table class="hw">'
-         f'<tr><th></th><th></th><th>What</th><th>Where</th></tr>{tr}</table>')
+         f'<tr><th></th><th></th><th>What</th><th>Where</th><th></th></tr>{tr}</table>')
 
-    buy = "".join(f'<tr><td class="q">{b.get("total", b.get("count", 1))}x</td><td><b>{E(b["name"])}</b><br>{rich(b.get("note", ""))}</td></tr>'
+    buy = "".join(f'<tr><td class="q">{b.get("total", b.get("count", 1))}x</td><td><b>{E(b["name"])}</b><br>{rich(b.get("note", ""))}</td><td>{buy_link()}</td></tr>'
                   for k, b in CFG["bought"].items() if k not in ("Bolt", "Nut") and not b.get("hidden"))
-    page(f'<h1>Other parts to buy</h1><table class="hw">{buy}</table><h3>Printing</h3><ul>{rows(CFG["printing"])}</ul>')
+    page(f'<h1>Other parts to buy</h1>{buy_line("Shop links for all parts, screws and tools are in the README:")}<table class="hw">{buy}</table><h3>Printing</h3><ul>{rows(CFG["printing"])}</ul>')
 
     # printed parts
     groups = {}
@@ -655,8 +667,8 @@ def make_html(steps):
 
     # inserts how-to
     h = CFG["insert_howto"]
-    page(f'<h1>{E(h["title"])}</h1><div class="howto"><img src="img/hw-insert.png"><div><p>{rich(h["text"])}</p></div></div><ol>{rows(h["steps"])}</ol>'
-         f'<div class="note">{rich(h["note"])}</div>')
+    page(f'<h1 id="inserts">{E(h["title"])}</h1><div class="howto"><img src="img/hw-insert.png"><div><p>{rich(h["text"])}</p></div></div><ol>{rows(h["steps"])}</ol>'
+         + "".join(f'<div class="note">{rich(n)}</div>' for n in h["notes"]))
 
     # steps, two on a page
     def block(st):

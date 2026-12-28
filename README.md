@@ -30,17 +30,21 @@ The three part folders each hold the SolidCraft design (`.sc`), the STL files, a
 
 ## Parts to buy
 
+The links open Amazon searches, so check the sizes in the table before you order.
+
+The amzo.me links are affiliate links. As an Amazon Associate I earn from qualifying purchases.
+
 | Count | Part |
 |---|---|
-| 1 | Raspberry Pi 400 with power supply and SD card |
-| 1 | BTT HDMI7 touch screen (7 inch, 11 mm thick with its 4 threaded M3 standoffs) |
-| 1 | Waveshare ESP32-S3-Touch-AMOLED-2.16 in its own case (46 x 46 x 22.5 mm), the second screen |
-| 2 | 608 bearing (8 x 22 x 7 mm) |
-| 1 | Thin HDMI cable (about 4 mm), panel to **micro HDMI** on the Pi 400, plug no longer than 30 mm |
-| 1 | USB cable for the panel (touch and power) |
-| 1 | USB-C cable with a 90° plug that points sideways, for the second screen |
-| 7 | Self-adhesive rubber bumpers, all the same height, for 20 x 10 mm pockets 1 mm deep |
-| 1 | LED filament, optional, for a groove 3.2 mm wide and 3.5 mm deep |
+| 1 | [Raspberry Pi 400](https://amzo.me/raspi400) with power supply |
+| 1 | [microSD card](https://amzo.me/sd64micro), 64 GB |
+| 1 | [BTT HDMI7 touch screen](https://amzo.me/btthdmi7) (7 inch, 11 mm thick with its 4 threaded M3 standoffs). Its USB-C cable for touch and power comes with it |
+| 1 | [Waveshare ESP32-S3-Touch-AMOLED-2.16](https://amzo.me/esp32amoled216) in its own case (46 x 46 x 22.5 mm), the second screen |
+| 2 | [608 bearing](https://amzo.me/608bearing) (8 x 22 x 7 mm) |
+| 1 | [Thin HDMI to micro HDMI cable](https://amzo.me/thinmicrohdmi) (about 4 mm), panel to **micro HDMI** on the Pi 400, plug no longer than 30 mm |
+| 1 | [USB-A to USB-C cable](https://amzo.me/usbatousbc) with an ordinary straight USB-C plug, for the second screen. The USB-A end goes into the Pi 400 |
+| 7 | [Self-adhesive rubber bumpers](https://amzo.me/rubberfeet), all the same height, for 20 x 10 mm pockets 1 mm deep |
+| 1 | [LED filament](https://amzo.me/ledfilament), optional, for a groove 3.2 mm wide and 3.5 mm deep |
 
 ## Screws and inserts
 
@@ -48,15 +52,29 @@ The case itself has no screws (its cover clips on); everything below is for the 
 
 | Part | Count | Where |
 |---|---|---|
-| M3 heat-set insert (Ø4.1 hole) | 20 | arm 9: pod lid's mounting face 3, pod shell for the lid 4, worm shaft 2 (one in each end). Screen 11: front shell's back face 7, yoke cheek's mounting face 2, fork block 2 |
-| M3 x 6 | 2 | loose cheek to the fork block (plus 4 for the panel, below) |
-| M3 x 8 | 15 | screen back cover to front shell 7, shell to yoke 2 (from inside the cable bay), pod lid to shell 4, worm shaft cap 1, worm knob 1 |
-| M3 x 12 | 3 | case to pod, from inside the Pi 400 pocket |
-| M3 x 35 or M3 x 40 | 1 | elbow bolt, its head pressed into the thumb wheel |
-| M3 nut | 1 | elbow, in the pocket in the yoke's mounting face |
-| M3 x 6 for the panel | 4 | BTT panel to the back cover's posts, into the panel's threaded standoffs: 3 mm through the post end, 3 mm into the thread (an M3 x 8 only if the thread is at least 5 mm deep) |
+| [M3 heat-set insert](https://amzo.me/m3insert) (Ø4.1 hole) | 20 | arm 9: pod lid's mounting face 3, pod shell for the lid 4, worm shaft 2 (one in each end). Screen 11: front shell's back face 7, yoke cheek's mounting face 2, fork block 2 |
+| [M3 x 6](https://amzo.me/m3screws) | 2 | loose cheek to the fork block (plus 4 for the panel, below) |
+| [M3 x 8](https://amzo.me/m3screws) | 15 | screen back cover to front shell 7, shell to yoke 2 (from inside the cable bay), pod lid to shell 4, worm shaft cap 1, worm knob 1 |
+| [M3 x 12](https://amzo.me/m3screws) | 3 | case to pod, from inside the Pi 400 pocket |
+| [M3 x 35 or M3 x 40](https://amzo.me/m3screws) | 1 | elbow bolt, its head pressed into the thumb wheel |
+| [M3 nut](https://amzo.me/m3screws) | 1 | elbow, in the pocket in the yoke's mounting face |
+| [M3 x 6 for the panel](https://amzo.me/m3screws) | 4 | BTT panel to the back cover's posts, into the panel's threaded standoffs: 3 mm through the post end, 3 mm into the thread (an M3 x 8 only if the thread is at least 5 mm deep) |
 
 Other hardware: 2 x 608 bearings in the worm wheel. The 2 TPU pads of the elbow are printed (`swivel-arm-v1/fj_tpu_disc_x2.stl`). Per-part lists with screw depths are in each folder's README.
+
+## Tools and material
+
+| What | For |
+|---|---|
+| [TPU filament](https://amzo.me/sunlutpu) | the 2 friction pads of the elbow |
+| [NobuFil PLA-X CF](https://amzo.me/nobuplaxcf) | the black parts in the video |
+| [Bambu Lab H2D](https://amzo.me/bambulabh2d) | the printer used for all parts |
+| [80W soldering iron kit](https://amzo.me/80wsolder) | setting the heat-set inserts |
+| [Soldering iron tips for threaded inserts](https://amzo.me/ruthextips) | M3 tip for the inserts |
+| [Dremel 220 WorkStation](https://amzo.me/dremel220) | optional, as a press that keeps the soldering iron straight |
+| [Printable adapter](https://www.printables.com/model/405918-heat-set-insert-press-hakko-fx888-dremel-workstati) | holds the soldering iron in the Dremel 220 |
+| [Hex driver set](https://amzo.me/werahexkit) | 2.5 mm for the screw heads |
+| [Mini electric screwdriver](https://amzo.me/strebitominielectric) | optional, for turning the screws in |
 
 ## Printing
 
