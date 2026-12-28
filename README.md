@@ -10,7 +10,7 @@ A 3D-printed cyberdeck around the Raspberry Pi 400 keyboard computer: a faceted 
 
 ## Build it
 
-1. Read the **[build manual (PDF)](build-manual/cyberdeck-build-manual.pdf)**: 37 illustrated steps, with every part, insert and screw.
+1. Read the **[build manual (PDF)](build-manual/cyberdeck-build-manual.pdf)**: 35 illustrated steps, with every part, insert and screw.
 2. Buy the [parts](#parts-to-buy) and the [screws and inserts](#screws-and-inserts).
 3. Print the small clip test piece first, then the [printed parts](#printing).
 4. Follow the manual, chapter by chapter: swivel arm, keyboard case, screen, then joining them.
@@ -20,7 +20,7 @@ A 3D-printed cyberdeck around the Raspberry Pi 400 keyboard computer: a faceted 
 | Path | What |
 |---|---|
 | [`build-manual`](build-manual/README.md) | The build manual as PDF, and the files it is generated from |
-| [`pi400-cyberdeck-bambu-studio.3mf`](pi400-cyberdeck-bambu-studio.3mf) | Bambu Studio project with all parts laid out on 7 plates |
+| [`pi400-cyberdeck-bambu-studio.3mf`](pi400-cyberdeck-bambu-studio.3mf) | Bambu Studio project with all parts laid out on 7 plates. Skip the 6 button caps on plate 5, see [Printing](#printing) |
 | [`pi400-cyberdeck.step`](pi400-cyberdeck.step) | The whole deck as one STEP file, for any CAD program |
 | [`pi400-case-v2`](pi400-case-v2/README.md) | Keyboard case: base and clip-on top frame |
 | [`swivel-arm-v1`](swivel-arm-v1/README.md) | Shoulder: worm-drive pod on the case's left wall, worm wheel and arm in one part |
@@ -83,10 +83,11 @@ Printed on a Bambu Lab H2D, 0.4 mm nozzle, 0.2 mm layers.
 - **3 perimeters (wall loops)** on every part.
 - **No supports.** The STL files already lie on the right face.
 - **The 2 friction pads must be TPU.** `swivel-arm-v1/fj_tpu_disc_x2.stl` holds one pad, so print it twice. In the Bambu Studio project they are alone on plate 7: **choose a TPU filament for that plate**, because the project has a PLA profile there.
+- **Do not print the 6 button caps** (`sc1_button_plunger.stl` and `sc1_second_screen_button.stl` in `screen-v1`, 3 of each). They are left out in version 0.1 because they press on the buttons all the time. The Bambu Studio project still contains them on plate 5, so delete or skip these 6 small parts there.
 - PETG or PLA+ is better than plain PLA for the case cover, because its clips have to bend.
 - Print the clip test piece first (`pi400_clip_test_base.stl` and `pi400_clip_test_cover.stl` in `pi400-case-v2`, about 30 minutes).
 
-The manual lists every printed part with its picture, colour and count.
+The manual lists every part you have to print, with its picture, colour and count.
 
 ## Design language
 
@@ -96,13 +97,16 @@ All parts follow the same rules, so the deck looks like one machine and not a pi
 - **Edges:** every visible outer edge gets a 45° chamfer: 1.5 mm on the screen's front face, 1 mm everywhere else (the screen's back, the case cover, pod, arm, knobs). Where two parts meet, both chamfers together make a small V-groove that hides the joint.
 - **Grips:** octagons with a V-groove in every flat (worm knob, elbow thumb wheel), not round lobes.
 - **Round only where it has to be:** bores, axles, the worm and its wheel, and the arm's tongue disc that turns hidden inside the yoke.
-- **Colour:** black and yellow. Black: the screen's front shell, the yoke, the case cover, the pod shell, the arm and the worm. Yellow: the screen's back cover, the case base, the pod lid, the knobs and thumb wheel, the loose cheek, the button plungers, the worm shaft and its cap, the main axle and the elbow's TPU pads.
+- **Colour:** black and yellow. Black: the screen's front shell, the yoke, the case cover, the pod shell, the arm and the worm. Yellow: the screen's back cover, the case base, the pod lid, the knobs and thumb wheel, the loose cheek, the button caps (not used in v0.1), the worm shaft and its cap, the main axle and the elbow's TPU pads.
 
 ## What is still open
 
-- **Cables between the screen and the case:** there is no clip or channel for them yet. For now, leave loops and tie them to the arm, as in step 4.7 of the manual.
-- **Building order:** the manual was worked out from the design and has not been tested on a complete build yet.
-- **Screen weight on the friction elbow**, and the second screen's button travel, are not tested yet.
+One complete deck has been built with the manual, and it works. These points are still open:
+
+- **Button caps:** the 6 printed caps for the buttons of both screens are left out in version 0.1, because they press on the buttons all the time. Version 0.2 will fix that.
+- **Arm:** it has to become thicker, because the screen hangs down a bit.
+- **Screen case:** it should become lighter.
+- **Cables between the screen and the case:** they still need proper management, because there is no clip or channel for them yet. For now, leave loops and tie them to the arm, as in step 4.7 of the manual.
 - **Details from the concept** such as a visor, vents and an LED groove in the screen are not designed yet.
 
 ## Changing the design

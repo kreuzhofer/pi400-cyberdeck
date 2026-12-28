@@ -663,7 +663,8 @@ def make_html(steps):
                      f'<i class="sw" style="background:{CFG["colors"][p["color"]]}"></i>{E(p.get("material", "") + " " + p["color"])}<br>'
                      f'<code>{E(Path(p["file"]).parent.name)}/<wbr>{E(f.name)}</code></div></div>')
     for i in range(0, len(cards), 10):
-        page(f'<h1>Printed parts{"" if i == 0 else " (continued)"}</h1><div class="cards">{"".join(cards[i:i + 10])}</div>')
+        note = f'<div class="note">{rich(CFG["printed_note"])}</div>' if i + 10 >= len(cards) else ""
+        page(f'<h1>Printed parts{"" if i == 0 else " (continued)"}</h1><div class="cards">{"".join(cards[i:i + 10])}</div>{note}')
 
     # inserts how-to
     h = CFG["insert_howto"]

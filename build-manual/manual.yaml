@@ -24,8 +24,7 @@ ghost_opacity: 0.22
 colors: {black: "#3a424c", yellow: "#f2d605"}
 
 pose_groups:
-  screen: [ScreenFront, ScreenBack, Yoke, YokeCheekLoose, ButtonPlunger1, ButtonPlunger2, ButtonPlunger3, SecondScreenButton1,
-           SecondScreenButton2, SecondScreenButton3, TpuDiscInner, TpuDiscOuter, Panel, Amoled, CoverScrews, PanelScrews, CheekScrews, Nut, Bolt, SA1ThumbWheel]
+  screen: [ScreenFront, ScreenBack, Yoke, YokeCheekLoose, TpuDiscInner, TpuDiscOuter, Panel, Amoled, CoverScrews, PanelScrews, CheekScrews, Nut, Bolt, SA1ThumbWheel]
   arm: [SwingArm, SA1PivotSleeve]
 
 areas:                       # boxes to frame a picture on: [min], [max]
@@ -45,6 +44,7 @@ views:
   elbow:        {from: [-1, 0.75, 0.5]}
 
 # ------------------------------------------------------------------ printed parts (names as in the design)
+# The design also has 6 button caps (ButtonPlunger1-3, SecondScreenButton1-3). Version 0.1 leaves them out, see printed_note.
 parts:
   PodShell:       {name: Pod shell, color: black, file: ../swivel-arm-v1/sa1_pod_shell.stl, look: [1, -0.8, 0.6]}
   PodLid:         {name: Pod lid, color: yellow, file: ../swivel-arm-v1/sa1_pod_lid.stl, look: [1, -0.8, 0.5]}
@@ -60,12 +60,6 @@ parts:
   ScreenBack:     {name: Screen back cover, color: yellow, file: ../screen-v1/sc1_screen_back.stl, look: [-0.4, -1, 0.5]}
   Yoke:           {name: Yoke, color: black, file: ../screen-v1/sc1_yoke.stl, look: [-1, 0.8, 0.5]}
   YokeCheekLoose: {name: Loose yoke cheek, color: yellow, file: ../screen-v1/sc1_yoke_cheek.stl, look: [-1, -0.8, 0.4]}
-  ButtonPlunger1: {name: Panel button plunger, color: yellow, file: ../screen-v1/sc1_button_plunger.stl}
-  ButtonPlunger2: {name: Panel button plunger, color: yellow, file: ../screen-v1/sc1_button_plunger.stl}
-  ButtonPlunger3: {name: Panel button plunger, color: yellow, file: ../screen-v1/sc1_button_plunger.stl}
-  SecondScreenButton1: {name: Second screen button plunger, color: yellow, file: ../screen-v1/sc1_second_screen_button.stl}
-  SecondScreenButton2: {name: Second screen button plunger, color: yellow, file: ../screen-v1/sc1_second_screen_button.stl}
-  SecondScreenButton3: {name: Second screen button plunger, color: yellow, file: ../screen-v1/sc1_second_screen_button.stl}
   SA1PivotSleeve: {name: Pivot sleeve, color: black, file: ../swivel-arm-v1/sa1_pivot_sleeve.stl}
   TpuDiscInner:   {name: TPU friction pad, color: yellow, material: TPU, file: ../swivel-arm-v1/fj_tpu_disc_x2.stl, look: [-1, -0.8, 0.5], print_note: "2x"}
   TpuDiscOuter:   {name: TPU friction pad, color: yellow, material: TPU, file: ../swivel-arm-v1/fj_tpu_disc_x2.stl}
@@ -131,6 +125,8 @@ intro:
     - "Tighten screws in plastic only until they are snug. More force pulls the inserts out."
     - "Keep the Pi 400 and both screens unplugged until the last chapter."
 
+printed_note: "**Do not print the 6 button caps** (`sc1_button_plunger.stl` and `sc1_second_screen_button.stl`, 3 of each). They are left out in version 0.1 because they press on the buttons all the time. Version 0.2 will fix that. The Bambu Studio project still contains them on plate 5, so delete or skip them there."
+
 printing:
   - "Print every part flat on the bed, **without supports**. The STL files already lie on the right face."
   - "Use **3 perimeters (wall loops)** for every part."
@@ -155,8 +151,7 @@ insert_howto:
 
 cover:
   id: cover
-  show: [PodShell, PodLid, SwingArm, SA1Knob, Base, Cover, Pi400, ScreenFront, ScreenBack, Yoke, YokeCheekLoose, SA1ThumbWheel, Panel, Amoled,
-         ButtonPlunger1, ButtonPlunger2, ButtonPlunger3, SecondScreenButton1, SecondScreenButton2, SecondScreenButton3]
+  show: [PodShell, PodLid, SwingArm, SA1Knob, Base, Cover, Pi400, ScreenFront, ScreenBack, Yoke, YokeCheekLoose, SA1ThumbWheel, Panel, Amoled]
   view: {from: [-0.55, -1, 0.45]}
   pose: {lean: -10, tilt: -5}
 
@@ -328,6 +323,7 @@ chapters:
           - "Lay the shell face down, open side up."
           - "Set 7 inserts (1) into the holes in the rim."
           - "Check each one: it must not stick out, or the back cover will not close."
+        tips: ["The 3 holes in the top edge and the 3 slots in the bottom edge stay empty. The 6 button caps for them are left out in version 0.1, because they press on the buttons all the time. Version 0.2 will fix that."]
       - title: Inserts for mounting the yoke
         view: yoke_face
         show: [Yoke]
@@ -360,29 +356,6 @@ chapters:
           - "Hold the yoke (1) against the outside of the shell's end wall. The thick block points to the **front** of the screen."
           - "Put 2 M3 x 8 (2) through the wall from **inside** the cable bay and tighten them."
           - "The third hole in the wall stays empty. The elbow bolt ends there."
-      - title: Panel button plungers
-        view: {from: [0.3, 1, 0.75]}
-        focus: [ButtonPlunger1, ButtonPlunger3]
-        zoom: 0.55
-        new:
-          - {item: ButtonPlunger1, move: [0, 0, 22], arrow: true, dy: -55}
-          - {item: ButtonPlunger2, move: [0, 0, 22], arrow: true, same: true, dy: -55}
-          - {item: ButtonPlunger3, move: [0, 0, 22], arrow: true, same: true, dy: -55}
-        text:
-          - "Push the 3 long plungers (1) into the slots in the **bottom** edge, from the inside."
-          - "The wide collar stays inside. The tips stick out a little at the bottom."
-      - title: Second screen button plungers
-        view: {from: [0.3, 1, -0.75]}
-        focus: [SecondScreenButton1, SecondScreenButton3]
-        zoom: 0.5
-        new:
-          - {item: SecondScreenButton1, move: [0, 0, -18], arrow: true, dy: 55}
-          - {item: SecondScreenButton2, move: [0, 0, -18], arrow: true, same: true, dy: 55}
-          - {item: SecondScreenButton3, move: [0, 0, -18], arrow: true, same: true, dy: 55}
-        text:
-          - "Push the 3 square plungers (1) into the holes in the **top** edge, from inside the small pocket."
-          - "The collar sits in the recess under the edge."
-        tips: ["A small piece of tape on the outside keeps them in place until the module is in."]
       - title: Second screen
         view: bay
         focus: [Amoled]
@@ -391,7 +364,6 @@ chapters:
         text:
           - "Slide the second screen (1) into the small pocket: **display to the front, buttons up**. Its buttons run in the 3 small slots."
           - "Plug in the USB-C cable (2) from below, through the opening in the pocket's floor. The cable runs straight down to the notch in the bay."
-          - "Remove the tape and press all 3 buttons to check them."
         tips: ["Plug this cable in before the HDMI cable. Both plugs sit in the same corner, and the HDMI plug would be in the way."]
       - title: Touch panel
         view: shell_open
@@ -401,7 +373,6 @@ chapters:
           - "Remove the protective film from the panel."
           - "Lay the panel (1) into the shell: **glass to the front, ports toward the cable bay**, its 3 buttons at the bottom."
           - "The flat cables at its top edge fit into the 2 shallow slots. Do not pinch them."
-          - "Press the 3 plungers to check that the buttons click."
         tips: ["The panel sits upside down on purpose, so the ports face the arm. You turn the picture around later."]
       - title: Panel cables
         view: bay
@@ -439,7 +410,6 @@ chapters:
         text:
           - "Close the cover with 7 M3 x 8 (1) in the shallow holes around the edge. Tighten them evenly."
           - "Now tighten the 4 panel screws from the last step, only until they are snug."
-          - "Press all 6 buttons once more."
 
   - title: Joining screen and arm
     intro: "The friction elbow: two TPU pads clamp the arm's tongue between the cheeks of the yoke."
@@ -531,6 +501,5 @@ finish:
       items:
         - "**The knob is hard to turn:** loosen the cap screw at the back of the pod a quarter turn (step 1.8), then the 4 lid screws a little (step 1.11)."
         - "**The screen sinks:** tighten the thumb wheel. Check that the pads are free of grease (step 4.2)."
-        - "**The back cover does not close:** look for an insert that sticks out (step 3.1) or a cable on the rim (step 3.10)."
-        - "**A button does not react:** loosen the 4 panel screws, move the panel a little and tighten them again (step 3.13)."
+        - "**The back cover does not close:** look for an insert that sticks out (step 3.1) or a cable on the rim (step 3.8)."
         - "**A clip is loose or too stiff:** see the clip settings in `pi400-case-v2/README.md`."
