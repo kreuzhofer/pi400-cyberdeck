@@ -94,8 +94,9 @@ All parts follow the same rules, so the deck looks like one machine and not a pi
 
 ## Credits
 
+- The keyboard case was designed around the [Raspberry Pi 400 (US layout) model](https://grabcad.com/library/raspberry-pi-400-us-layout-1) by David Kim on GrabCAD. The model itself is not in this repo, and you don't need it to change the case.
 - The second screen's pocket follows the measurements of the [Clawdmeter Case](https://makerworld.com/de/models/3116911) by Juppi on MakerWorld (CC BY). None of its geometry is in this repo.
 
 ## License
 
-No license has been chosen yet, so for now all rights are reserved.
+[Creative Commons Attribution 4.0 International (CC BY 4.0)](LICENSE). You may print, change, share and sell it, as long as you credit Crosslink, link to this repo and say what you changed.
